@@ -21,7 +21,7 @@ export function PublicFooter() {
           Devansh Verma
           <span className="font-normal text-zinc-400">
             {" "}
-            · {offscript.role} at{" "}
+            · {offscript.role}{" "}
             <a
               href={offscript.url}
               target="_blank"

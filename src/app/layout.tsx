@@ -20,11 +20,11 @@ export const metadata: Metadata = {
     template: "%s | Devansh Portfolio Hub",
   },
   description:
-    "Devansh Verma: co-founder of OffScript, builder of Regulr and Dineon, Codeforces Expert, and CS student at IIIT Lucknow. Works, projects, achievements, and Codeforces and LeetCode progress.",
+    "Devansh Verma: building OffScript, Regulr and Dineon. Codeforces Expert and CS student at IIIT Lucknow. Works, projects, achievements, and Codeforces and LeetCode progress.",
   openGraph: {
     title: "Devansh Verma | Portfolio",
     description:
-      "Co-founder of OffScript. Builder of Regulr and Dineon. Works, projects, achievements, and competitive programming progress.",
+      "Building OffScript, Regulr and Dineon. Works, projects, achievements, and competitive programming progress.",
     type: "website",
   },
   twitter: {

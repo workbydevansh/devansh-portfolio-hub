@@ -26,8 +26,8 @@ export function MyWorks({ className, headingLevel = "h2" }: MyWorksProps) {
           My Works
         </Heading>
         <p className="mt-4 text-base leading-7 text-zinc-300 sm:text-lg">
-          Products I co-founded and shipped. They run real gyms and restaurants
-          every day.
+          Products I build and ship. They run real gyms and restaurants every
+          day.
         </p>
       </div>
 
@@ -60,7 +60,7 @@ function OffScriptBand() {
       <div className="hidden h-10 w-px shrink-0 bg-white/10 sm:block" />
       <div className="min-w-0 flex-1">
         <p className="text-base font-semibold text-white">
-          {offscript.role}, {offscript.name}
+          {offscript.role} {offscript.name}
           <span className="font-normal text-zinc-400">
             {" "}
             · {offscript.motto}

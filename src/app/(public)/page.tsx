@@ -186,7 +186,7 @@ function HeroSection() {
         style={revealDelay(0)}
       >
         <span aria-hidden="true" className="live-dot" />
-        {offscript.role} at
+        {offscript.role}
         <Image
           src={offscript.logo}
           alt={offscript.name}

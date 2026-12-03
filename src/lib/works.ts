@@ -3,7 +3,7 @@
 
 export const offscript = {
   name: "OffScript",
-  role: "Co-founder",
+  role: "Building",
   url: "https://offscriptdevs.vercel.app/",
   domain: "offscriptdevs.vercel.app",
   logo: "/works/offscript-logo-white.svg",
