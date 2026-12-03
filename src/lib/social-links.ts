@@ -11,7 +11,9 @@ export function normalizePlatform(platform: string) {
 }
 
 export function isEmailPlatform(platform: string) {
-  return ["email", "mail"].includes(normalizePlatform(platform));
+  return ["email", "mail", "college email", "college mail"].includes(
+    normalizePlatform(platform),
+  );
 }
 
 // Email links open a Gmail draft; every other platform links straight out.

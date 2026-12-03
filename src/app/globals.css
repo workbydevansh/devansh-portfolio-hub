@@ -320,6 +320,89 @@
     }
   }
 
+  /* ---------- My Works: flagship products sit above everything else ---------- */
+
+  .offscript-band {
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background:
+      radial-gradient(120% 180% at 0% 50%, rgb(34 211 238 / 0.1), transparent 55%),
+      rgb(17 17 19 / 0.7);
+    box-shadow:
+      0 16px 48px -16px rgb(0 0 0 / 0.6),
+      inset 0 1px 0 rgb(255 255 255 / 0.05);
+    transition-property: border-color, background-color;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .offscript-band:hover {
+    border-color: rgb(34 211 238 / 0.3);
+  }
+
+  /* A permanent cyan edge sets flagship panels apart from ordinary cards. */
+  .work-panel {
+    border-radius: 16px;
+    border-color: rgb(34 211 238 / 0.2);
+    box-shadow:
+      0 30px 90px -20px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(0 0 0 / 0.4),
+      inset 0 1px 0 rgb(165 243 252 / 0.08);
+  }
+
+  /* Black-and-white covers take on the accent as the pointer arrives. */
+  .work-cover-tint {
+    position: absolute;
+    inset: 0;
+    background: #06b6d4;
+    mix-blend-mode: color;
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-panel:hover .work-cover-tint {
+      opacity: 0.45;
+    }
+  }
+
+  .live-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: #22d3ee;
+    box-shadow: 0 0 10px rgb(34 211 238 / 0.8);
+  }
+
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #22d3ee;
+    animation: live-ping 2.4s var(--ease-out) infinite;
+  }
+
+  /* Focal moment: each cover opens like a shutter as it scrolls in, and the
+     photo drifts behind the frame. Without scroll timelines it simply shows. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .work-cover {
+        animation: cover-open linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 35%;
+      }
+
+      .work-cover-img {
+        animation: cover-drift linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+
   /* ---------- Loading skeletons ---------- */
 
   .skeleton {
@@ -411,6 +494,43 @@
   }
 }
 
+@keyframes live-ping {
+  0% {
+    scale: 1;
+    opacity: 0.7;
+  }
+
+  70%,
+  100% {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+
+@keyframes cover-open {
+  from {
+    clip-path: inset(10% 8% 10% 8% round 12px);
+    filter: brightness(0.55);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes cover-drift {
+  from {
+    scale: 1.08;
+    translate: 0 -3%;
+  }
+
+  to {
+    scale: 1.08;
+    translate: 0 3%;
+  }
+}
+
 /* Reduced motion keeps every state change but drops travel, blur, and loops. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -431,7 +551,8 @@
     display: none;
   }
 
-  .digit {
+  .digit,
+  .live-dot::after {
     animation: none;
   }
 

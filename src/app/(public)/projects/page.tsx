@@ -1,6 +1,7 @@
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { AnimatedPage } from "@/components/shared/AnimatedPage";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { MyWorks } from "@/components/works/MyWorks";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { Project } from "@/lib/supabase/types";
 
@@ -33,12 +34,14 @@ export default async function ProjectsPage() {
   return (
     <AnimatedPage>
       <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <SectionHeading
-          eyebrow="Projects"
-          title="Project Command Center"
-          description="A focused grid of builds, experiments, and technical work."
-        />
-        <ProjectFilters projects={projects} />
+        <MyWorks headingLevel="h1" />
+        <div className="mt-24 sm:mt-32">
+          <SectionHeading
+            title="Other Projects"
+            description="Hackathon builds, ML experiments and other technical work."
+          />
+          <ProjectFilters projects={projects} />
+        </div>
       </main>
     </AnimatedPage>
   );

@@ -7,19 +7,21 @@ import {
   BriefcaseBusiness,
   Code2,
   FileText,
-  Sparkles,
   Trophy,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import { GlassCard } from "@/components/shared/GlassCard";
+import { MyWorks } from "@/components/works/MyWorks";
 import {
   getSupabaseBrowserClient,
   hasSupabaseConfig,
 } from "@/lib/supabase/browser";
 import type { Achievement, Certificate, Project } from "@/lib/supabase/types";
 import { cn } from "@/lib/utils";
+import { offscript } from "@/lib/works";
 
 type PreviewState = {
   projects: Project[];
@@ -89,6 +91,8 @@ const bentoCards: BentoCard[] = [
     className: "md:col-span-2",
   },
 ];
+
+const heroRoles = ["Product Builder", "Codeforces Expert", "CS at IIIT Lucknow"];
 
 const emptyPreview: PreviewState = {
   projects: [],
@@ -163,6 +167,7 @@ export default function Home() {
     <main id="dashboard">
       <HeroSection />
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
+        <MyWorks className="py-12 sm:py-16" />
         <CommandCenter />
         <PreviewSection preview={preview} isLoading={isLoading} />
       </div>
@@ -173,13 +178,27 @@ export default function Home() {
 function HeroSection() {
   return (
     <section className="flex min-h-[calc(100svh-73px)] flex-col items-center justify-center px-6 py-20 text-center">
-      <span
-        className="reveal mb-6 inline-flex items-center gap-2 rounded-md border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-sm font-medium text-cyan-200"
+      <a
+        href={offscript.url}
+        target="_blank"
+        rel="noreferrer"
+        className="reveal group mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-zinc-900/70 py-1.5 pl-3 pr-2.5 text-sm font-medium text-zinc-200 transition-[border-color,color] duration-200 ease-out hover:border-cyan-300/40 hover:text-white"
         style={revealDelay(0)}
       >
-        <Sparkles size={15} />
-        Portfolio
-      </span>
+        <span aria-hidden="true" className="live-dot" />
+        {offscript.role} at
+        <Image
+          src={offscript.logo}
+          alt={offscript.name}
+          width={747}
+          height={102}
+          className="h-3.5 w-auto"
+        />
+        <ArrowUpRight
+          size={14}
+          className="text-zinc-400 transition-[translate,color] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-200"
+        />
+      </a>
       <h1 className="font-semibold tracking-tight">
         <span
           className="hero-name gradient-text inline-block pb-2 text-5xl sm:text-7xl"
@@ -189,22 +208,31 @@ function HeroSection() {
         </span>
       </h1>
       <p
-        className="reveal mt-5 max-w-xl text-lg font-medium text-zinc-100 sm:text-xl"
+        className="reveal mt-5 flex max-w-xl flex-wrap justify-center gap-x-4 text-lg sm:gap-x-0 font-medium text-zinc-100 sm:text-xl"
         style={revealDelay(480)}
       >
-        Computer Science Student | Competitive Programmer | AI/ML & Deep
-        Learning Enthusiast
+        {heroRoles.map((role, index) => (
+          <span key={role} className="whitespace-nowrap">
+            {index > 0 ? (
+              <span aria-hidden="true" className="hidden px-2 text-zinc-500 sm:inline">
+                ·
+              </span>
+            ) : null}
+            {role}
+          </span>
+        ))}
       </p>
       <p
         className="reveal mt-4 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg"
         style={revealDelay(560)}
       >
-        A living portfolio of my projects, achievements, certificates, and
-        competitive programming journey.
+        I build products that run real businesses: Regulr in 10+ gyms across
+        India, and Dineon in restaurant kitchens. My projects, wins and
+        competitive programming live here too.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <HeroButton href="/projects" label="View Projects" delay={640} />
-        <HeroButton href="/achievements" label="View Achievements" delay={700} />
+        <HeroButton href="#works" label="My Works" delay={640} primary />
+        <HeroButton href="/projects" label="View Projects" delay={700} />
         <HeroButton href="/cp-stats" label="CP Stats" delay={760} />
       </div>
     </section>
@@ -215,15 +243,22 @@ function HeroButton({
   href,
   label,
   delay,
+  primary = false,
 }: {
   href: string;
   label: string;
   delay: number;
+  primary?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className="reveal group inline-flex items-center justify-center gap-2 rounded-md border border-white/10 bg-zinc-900 py-3 pl-5 pr-[18px] text-sm font-semibold text-white transition-[color,background-color,border-color,scale] duration-200 ease-out hover:border-cyan-300/40 hover:bg-zinc-800 hover:text-cyan-100 active:scale-[0.96]"
+      className={cn(
+        "reveal group inline-flex items-center justify-center gap-2 rounded-md border py-3 pl-5 pr-[18px] text-sm font-semibold transition-[color,background-color,border-color,scale] duration-200 ease-out active:scale-[0.96]",
+        primary
+          ? "border-cyan-200/60 bg-cyan-300 text-zinc-950 shadow-[0_8px_24px_-8px_rgb(34_211_238/0.6)] hover:bg-cyan-200"
+          : "border-white/10 bg-zinc-900 text-white hover:border-cyan-300/40 hover:bg-zinc-800 hover:text-cyan-100",
+      )}
       style={revealDelay(delay)}
     >
       {label}

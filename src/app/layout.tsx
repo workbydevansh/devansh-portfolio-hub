@@ -13,17 +13,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for the link-preview image (opengraph-image.jpg).
+  metadataBase: new URL("https://devansh-portfolio-hub.vercel.app"),
   title: {
     default: "Devansh Portfolio Hub",
     template: "%s | Devansh Portfolio Hub",
   },
   description:
-    "Devansh Verma: Computer Science student, competitive programmer, and AI/ML & deep learning enthusiast. Projects, achievements, certificates, and Codeforces and LeetCode progress.",
+    "Devansh Verma: co-founder of OffScript, builder of Regulr and Dineon, Codeforces Expert, and CS student at IIIT Lucknow. Works, projects, achievements, and Codeforces and LeetCode progress.",
   openGraph: {
     title: "Devansh Verma | Portfolio",
     description:
-      "Projects, achievements, certificates, and competitive programming progress.",
+      "Co-founder of OffScript. Builder of Regulr and Dineon. Works, projects, achievements, and competitive programming progress.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 

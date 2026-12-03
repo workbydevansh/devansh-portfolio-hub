@@ -3,14 +3,13 @@
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
-  Braces,
   BriefcaseBusiness,
   Check,
-  Code2,
+  GraduationCap,
   Link2,
   Mail,
+  MessageCircle,
   Share2,
-  Sparkles,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AnimatedPage } from "@/components/shared/AnimatedPage";
@@ -19,13 +18,10 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import {
   findSocialLink,
   getContactHref,
-  isEmailPlatform,
   useSocialLinks,
 } from "@/lib/social-links";
 import type { SocialLink } from "@/lib/supabase/types";
 import { safeUrl } from "@/lib/url";
-
-const defaultEmailAddress = "work.devanshverma@gmail.com";
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -37,48 +33,57 @@ const copyLabels: Record<CopyState, string> = {
 
 type ContactCardConfig = {
   label: string;
-  platformKeys: string[];
   icon: React.ComponentType<{ size?: number; className?: string }>;
+  // A matching row in the social_links table wins over the fallback.
+  platformKeys: string[];
+  fallback: SocialLink | null;
+  // What the card shows under its title; null shows the link's own value.
+  detail: string | null;
+  action: string;
 };
 
-const defaultEmailLink: SocialLink = {
-  id: "default-email",
-  platform: "Email",
-  url: defaultEmailAddress,
-  display_order: -1,
-  created_at: null,
-};
+function fixedLink(platform: string, url: string): SocialLink {
+  return {
+    id: `default-${platform.toLowerCase().replace(/\s+/g, "-")}`,
+    platform,
+    url,
+    display_order: -1,
+    created_at: null,
+  };
+}
 
 const contactCards: ContactCardConfig[] = [
   {
     label: "Email",
-    platformKeys: ["email", "mail"],
     icon: Mail,
+    platformKeys: ["email", "mail"],
+    fallback: fixedLink("Email", "work.devanshverma@gmail.com"),
+    detail: null,
+    action: "Write an email",
   },
   {
-    label: "GitHub",
-    platformKeys: ["github", "git hub"],
-    icon: Code2,
+    label: "College Email",
+    icon: GraduationCap,
+    platformKeys: ["college email", "college mail"],
+    fallback: fixedLink("Email", "lcs2024041@iiitl.ac.in"),
+    detail: null,
+    action: "Write an email",
+  },
+  {
+    label: "WhatsApp",
+    icon: MessageCircle,
+    platformKeys: ["whatsapp", "whats app"],
+    fallback: fixedLink("WhatsApp", "https://wa.me/919528984099"),
+    detail: "+91 95289 84099",
+    action: "Open chat",
   },
   {
     label: "LinkedIn",
-    platformKeys: ["linkedin", "linked in"],
     icon: BriefcaseBusiness,
-  },
-  {
-    label: "Codeforces",
-    platformKeys: ["codeforces", "code forces"],
-    icon: Code2,
-  },
-  {
-    label: "LeetCode",
-    platformKeys: ["leetcode", "leet code"],
-    icon: Braces,
-  },
-  {
-    label: "Hugging Face",
-    platformKeys: ["hugging face", "huggingface"],
-    icon: Sparkles,
+    platformKeys: ["linkedin", "linked in"],
+    fallback: null,
+    detail: "Devansh Verma",
+    action: "View profile",
   },
 ];
 
@@ -86,11 +91,18 @@ export default function ContactPage() {
   const { links: socialLinks, isLoading, error } = useSocialLinks();
   const [copyState, setCopyState] = useState<CopyState>("idle");
 
-  const contactLinks = useMemo(() => {
-    const hasEmailLink = socialLinks.some((link) => isEmailPlatform(link.platform));
+  const contactLinks = useMemo(
+    () =>
+      contactCards.map((card) => {
+        const link = findSocialLink(socialLinks, card.platformKeys) ?? card.fallback;
+        const href = link ? safeUrl(getContactHref(link)) : null;
+        const detail =
+          card.detail ?? link?.url.replace(/^mailto:/i, "").trim() ?? null;
 
-    return hasEmailLink ? socialLinks : [defaultEmailLink, ...socialLinks];
-  }, [socialLinks]);
+        return { card, href, detail };
+      }),
+    [socialLinks],
+  );
 
   async function handleCopyPortfolioUrl() {
     try {
@@ -111,10 +123,10 @@ export default function ContactPage() {
         <SectionHeading
           eyebrow="Contact"
           title="Connect With Devansh"
-          description="Find portfolio links, coding profiles, and ways to reach out."
+          description="Email, WhatsApp or LinkedIn: reach out whichever way suits you."
         />
 
-        <section className="mt-10 grid gap-5 lg:grid-cols-[1fr_0.8fr]">
+        <section className="mt-10 grid gap-5 lg:grid-cols-[1.4fr_0.6fr]">
           <GlassCard className="p-5 sm:p-6">
             <div className="mb-5 flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-cyan-300/20 bg-cyan-300/10 text-cyan-100">
@@ -150,12 +162,10 @@ export default function ContactPage() {
                   </div>
                 ))}
               </div>
-            ) : contactLinks.length ? (
+            ) : (
               <div className="fade-in grid gap-4 sm:grid-cols-2">
-                {contactCards.map((card) => {
+                {contactLinks.map(({ card, href, detail }) => {
                   const Icon = card.icon;
-                  const link = findSocialLink(contactLinks, card.platformKeys);
-                  const href = link ? safeUrl(getContactHref(link)) : null;
 
                   return (
                     <div
@@ -168,9 +178,16 @@ export default function ContactPage() {
                         <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-cyan-300/20 bg-cyan-300/10 text-cyan-100">
                           <Icon size={18} />
                         </div>
-                        <h3 className="text-lg font-semibold text-white">
-                          {card.label}
-                        </h3>
+                        <div className="min-w-0">
+                          <h3 className="text-lg font-semibold text-white">
+                            {card.label}
+                          </h3>
+                          {href && detail ? (
+                            <p className="truncate text-sm text-zinc-400 tabular-nums">
+                              {detail}
+                            </p>
+                          ) : null}
+                        </div>
                       </div>
 
                       {href ? (
@@ -180,7 +197,7 @@ export default function ContactPage() {
                           rel="noreferrer"
                           className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 transition-colors duration-200 group-hover:text-white after:absolute after:inset-0 after:rounded-[inherit] after:content-['']"
                         >
-                          Open Link
+                          {card.action}
                           <ArrowUpRight
                             size={15}
                             className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -193,10 +210,6 @@ export default function ContactPage() {
                   );
                 })}
               </div>
-            ) : (
-              <p className="rounded-lg border border-white/10 bg-white/[0.04] p-4 text-sm text-zinc-300">
-                No contact links added yet.
-              </p>
             )}
           </GlassCard>
 
